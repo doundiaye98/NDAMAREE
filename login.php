@@ -100,8 +100,8 @@ include 'includes/header.php';
         </form>
         
         <div class="auth-footer">
-            <p>Pas encore de compte ? <a href="register.php">S'inscrire</a></p>
-            <p><a href="#">Mot de passe oublié ?</a></p>
+            <p>Pas encore de compte ? <a href="register.php" class="btn btn-register-link">S'inscrire</a></p>
+            <p><a href="forgot-password.php" class="btn btn-forgot-password">Mot de passe oublié ?</a></p>
         </div>
     </div>
 </div>

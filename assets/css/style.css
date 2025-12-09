@@ -161,11 +161,11 @@ img {
 
 .nav-content .logo {
     flex-shrink: 0;
-    max-width: 250px;
+    max-width: 280px;
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    min-width: 150px;
+    min-width: 180px;
 }
 
 .nav-content .nav-menu {
@@ -180,8 +180,8 @@ img {
 .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.875rem;
-    font-size: 1.5rem;
+    gap: 1rem;
+    font-size: 1.625rem;
     font-weight: 800;
     background: var(--gradient-blue);
     -webkit-background-clip: text;
@@ -191,7 +191,7 @@ img {
     transition: transform var(--transition-fast);
     position: relative;
     flex-shrink: 0;
-    max-width: 240px;
+    max-width: 280px;
     overflow: visible;
     line-height: 1.1;
     padding: 0.25rem 0;
@@ -236,14 +236,14 @@ img {
 }
 
 .logo-img {
-    height: 50px;
+    height: 60px;
     width: auto;
-    max-width: 140px;
-    min-width: 80px;
+    max-width: 170px;
+    min-width: 100px;
     object-fit: contain;
     display: block;
     transition: all var(--transition-base);
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15));
     border-radius: var(--radius-sm);
     flex-shrink: 0;
     margin-right: 0.5rem;
@@ -257,12 +257,12 @@ img {
 /* Responsive pour le logo */
 @media (max-width: 768px) {
     .logo-img {
-        height: 42px;
-        max-width: 120px;
+        height: 50px;
+        max-width: 140px;
     }
     
     .logo {
-        max-width: 200px;
+        max-width: 220px;
         gap: 0.75rem;
     }
     
@@ -271,19 +271,19 @@ img {
     }
     
     .nav-content .logo {
-        max-width: 200px;
-        min-width: 120px;
+        max-width: 220px;
+        min-width: 140px;
     }
 }
 
 @media (max-width: 480px) {
     .logo-img {
-        height: 38px;
-        max-width: 100px;
+        height: 45px;
+        max-width: 120px;
     }
     
     .logo {
-        max-width: 160px;
+        max-width: 180px;
         gap: 0.625rem;
     }
     
@@ -292,8 +292,8 @@ img {
     }
     
     .nav-content .logo {
-        max-width: 160px;
-        min-width: 100px;
+        max-width: 180px;
+        min-width: 120px;
     }
 }
 
@@ -533,6 +533,32 @@ img {
 .hero::before {
     content: '';
     position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('http://localhost/NDAMAREE/assets/images/ChatGPT Image 9 déc. 2025, 03_11_06.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: 0;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(59, 130, 246, 0.4));
+    z-index: 0;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
     top: -50%;
     left: -50%;
     width: 200%;
@@ -593,7 +619,9 @@ img {
     max-width: 800px;
     margin: 0 auto;
     padding: 0 1rem;
+    text-align: center;
 }
+
 
 .hero-title {
     font-size: clamp(2.5rem, 5vw, 4.5rem);
@@ -622,6 +650,39 @@ img {
 
 .hero-search {
     margin-top: 2rem;
+}
+
+.hero-qrcode-link {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.qrcode-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all var(--transition-base);
+}
+
+.qrcode-link-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.qrcode-link-btn i {
+    font-size: 1.25rem;
 }
 
 .search-form {
@@ -1493,6 +1554,477 @@ img {
     gap: 1.5rem;
 }
 
+.auth-footer {
+    margin-top: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-footer p {
+    margin: 0;
+    color: var(--text-secondary);
+}
+
+/* Bouton S'inscrire */
+.btn-register-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    background: var(--gradient-blue);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-register-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-register-link:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-register-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-register-link:active {
+    transform: translateY(0);
+}
+
+/* Bouton Mot de passe oublié */
+.btn-forgot-password {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition-base);
+    border: 2px solid rgba(37, 99, 235, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-forgot-password::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.btn-forgot-password:hover::before {
+    left: 100%;
+}
+
+.btn-forgot-password:hover {
+    background: rgba(37, 99, 235, 0.1);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-forgot-password:active {
+    transform: translateY(0);
+}
+
+/* Sélecteur de méthode de récupération */
+.recovery-method-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.recovery-option {
+    display: block;
+    cursor: pointer;
+}
+
+.recovery-option input[type="radio"] {
+    display: none;
+}
+
+.recovery-option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.5);
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.recovery-option-content i {
+    font-size: 2rem;
+    color: var(--text-secondary);
+    transition: all var(--transition-base);
+}
+
+.recovery-option-content span {
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all var(--transition-base);
+}
+
+.recovery-option input[type="radio"]:checked + .recovery-option-content {
+    border-color: var(--primary-color);
+    background: rgba(37, 99, 235, 0.1);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+}
+
+.recovery-option input[type="radio"]:checked + .recovery-option-content i {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.recovery-option input[type="radio"]:checked + .recovery-option-content span {
+    color: var(--primary-color);
+}
+
+.recovery-option:hover .recovery-option-content {
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+}
+
+@media (max-width: 480px) {
+    .recovery-method-selector {
+        grid-template-columns: 1fr;
+    }
+    
+    .recovery-option-content {
+        padding: 1.25rem 0.75rem;
+    }
+    
+    .recovery-option-content i {
+        font-size: 1.75rem;
+    }
+}
+
+/* ============================================
+   QR Code Page
+   ============================================ */
+
+.qrcode-container {
+    min-height: calc(100vh - 200px);
+    padding: 4rem 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(59, 130, 246, 0.05));
+}
+
+.qrcode-box {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 3rem;
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.qrcode-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.qrcode-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.qrcode-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.qrcode-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.qrcode-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.qrcode-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: var(--radius-lg);
+}
+
+.qrcode-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.qrcode-logo {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+}
+
+.qr-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.qrcode-logo i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.qrcode-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.qrcode-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.qrcode-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: rgba(37, 99, 235, 0.05);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.qrcode-steps li:hover {
+    background: rgba(37, 99, 235, 0.1);
+    transform: translateX(5px);
+}
+
+.qrcode-steps li i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-top: 0.25rem;
+    flex-shrink: 0;
+}
+
+.qrcode-steps li div {
+    flex: 1;
+}
+
+.qrcode-steps li strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.qrcode-url {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border-color);
+}
+
+.qrcode-url p {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+
+.url-copy-box {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.url-copy-box input {
+    flex: 1;
+    padding: 0.875rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    background: #f9fafb;
+}
+
+.url-copy-box button {
+    white-space: nowrap;
+}
+
+.qrcode-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+    .qrcode-box {
+        padding: 2rem 1.5rem;
+    }
+    
+    .qrcode-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .qrcode-header h1 {
+        font-size: 2rem;
+    }
+    
+    .qrcode-image {
+        max-width: 250px;
+    }
+    
+    .qrcode-logo {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .url-copy-box {
+        flex-direction: column;
+    }
+    
+    .url-copy-box button {
+        width: 100%;
+    }
+    
+    .qrcode-actions {
+        flex-direction: column;
+    }
+    
+    .qrcode-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Page de réinitialisation de mot de passe */
+.auth-success {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2.5rem;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.auth-success h2 {
+    font-size: 1.75rem;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.auth-success p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--transition-fast);
+}
+
+.auth-footer a:hover {
+    color: var(--primary-color);
+    transform: translateX(-3px);
+}
+
+.auth-footer a i {
+    transition: transform var(--transition-fast);
+}
+
+.auth-footer a:hover i {
+    transform: translateX(-3px);
+}
+
 .form-group {
     display: flex;
     flex-direction: column;
@@ -2164,6 +2696,7 @@ textarea.form-control {
     /* Hero section */
     .hero {
         padding: 3rem 0;
+        min-height: auto;
     }
     
     .hero-title {
@@ -2393,7 +2926,9 @@ textarea.form-control {
     /* Hero */
     .hero {
         padding: 2rem 0;
+        min-height: auto;
     }
+    
     
     .hero-title {
         font-size: 1.5rem;
@@ -2498,6 +3033,16 @@ textarea.form-control {
     
     .auth-header h1 {
         font-size: 1.5rem;
+    }
+    
+    .btn-register-link {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+    }
+    
+    .btn-forgot-password {
+        padding: 0.625rem 1.25rem;
+        font-size: 0.9rem;
     }
     
     .user-type-selector {
