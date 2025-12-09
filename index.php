@@ -47,9 +47,12 @@ $topPrestataires = $stmt->fetchAll();
                     </button>
                 </form>
                 
-                <div class="hero-qrcode-link">
+                <div class="hero-actions">
                     <a href="qrcode.php" class="qrcode-link-btn">
                         <i class="fas fa-qrcode"></i> Accès rapide via QR Code
+                    </a>
+                    <a href="carte.php" class="qrcode-link-btn">
+                        <i class="fas fa-map-marked-alt"></i> Voir sur la carte
                     </a>
                 </div>
             </div>

@@ -134,6 +134,14 @@ foreach ($prestataires as &$prestataire) {
             <main class="services-content">
                 <div class="services-header">
                     <h2><?php echo count($prestataires); ?> prestataire(s) trouvé(s)</h2>
+                    <div class="services-view-toggle">
+                        <a href="services.php<?php echo !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''; ?>" class="view-toggle-btn active">
+                            <i class="fas fa-list"></i> Liste
+                        </a>
+                        <a href="carte.php<?php echo !empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : ''; ?>" class="view-toggle-btn">
+                            <i class="fas fa-map-marked-alt"></i> Carte
+                        </a>
+                    </div>
                 </div>
                 
                 <?php if (empty($prestataires)): ?>
