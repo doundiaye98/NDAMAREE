@@ -24,7 +24,7 @@ $query = "SELECT DISTINCT p.*,
           FROM prestataires p
           LEFT JOIN prestataire_categories pc ON p.id = pc.prestataire_id
           LEFT JOIN demandes d ON p.id = d.prestataire_id
-          WHERE p.certifie = 1 AND p.statut = 'actif'";
+          WHERE p.certifie = 1 AND p.statut IN ('actif', 'certifie')";
 
 $params = [];
 
@@ -144,20 +144,38 @@ foreach ($prestataires as &$prestataire) {
                     </div>
                 <?php else: ?>
                     <div class="prestataires-list">
-                        <?php foreach ($prestataires as $prestataire): ?>
-                            <div class="prestataire-card-large">
+                        <?php foreach ($prestataires as $index => $prestataire): ?>
+                            <div class="prestataire-card-large" style="animation: fadeInUp 0.6s ease-out <?php echo $index * 0.1; ?>s both;">
                                 <div class="prestataire-card-header">
                                     <div class="prestataire-photo-large">
-                                        <?php if ($prestataire['photo']): ?>
-                                            <img src="<?php echo UPLOAD_URL . '/' . $prestataire['photo']; ?>" alt="<?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?>">
+                                        <?php 
+                                        $photoUrl = !empty($prestataire['photo']) ? getPhotoUrl($prestataire['photo']) : null;
+                                        if ($photoUrl): 
+                                        ?>
+                                            <img src="<?php echo htmlspecialchars($photoUrl); ?>" 
+                                                 alt="<?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?>" 
+                                                 loading="lazy"
+                                                 style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"
+                                                 onerror="console.error('Erreur chargement image:', this.src); this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                            <div style="display: none; width: 100%; height: 100%; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; align-items: center; justify-content: center; color: white; font-size: 2.5rem; font-weight: bold;">
+                                                <?php echo strtoupper(substr($prestataire['prenom'], 0, 1) . substr($prestataire['nom'], 0, 1)); ?>
+                                            </div>
                                         <?php else: ?>
-                                            <i class="fas fa-user"></i>
+                                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%;">
+                                                <span style="font-size: 2.5rem; font-weight: bold; color: white;">
+                                                    <?php echo strtoupper(substr($prestataire['prenom'], 0, 1) . substr($prestataire['nom'], 0, 1)); ?>
+                                                </span>
+                                            </div>
                                         <?php endif; ?>
                                     </div>
                                     <div class="prestataire-info-header">
-                                        <h3><?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?></h3>
-                                        <p class="prestataire-specialite"><?php echo htmlspecialchars($prestataire['specialite']); ?></p>
-                                        <div class="prestataire-badge">
+                                        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">
+                                            <?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?>
+                                        </h3>
+                                        <p class="prestataire-specialite" style="font-size: 1.1rem; font-weight: 600; color: var(--primary-color); margin-bottom: 0.75rem;">
+                                            <i class="fas fa-tools"></i> <?php echo htmlspecialchars($prestataire['specialite']); ?>
+                                        </p>
+                                        <div class="prestataire-badge" style="display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 0.5rem 1rem; border-radius: var(--radius-md); font-size: 0.875rem; font-weight: 600;">
                                             <i class="fas fa-certificate"></i> Certifié NDAAMARÉ
                                         </div>
                                     </div>

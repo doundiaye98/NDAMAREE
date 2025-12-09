@@ -14,7 +14,8 @@ $categories = $stmt->fetchAll();
 $stmt = $db->query("SELECT p.*, COUNT(d.id) as nombre_services 
                     FROM prestataires p 
                     LEFT JOIN demandes d ON p.id = d.prestataire_id 
-                    WHERE p.certifie = 1 AND p.statut = 'actif' 
+                    WHERE p.certifie = 1 AND p.statut IN ('actif', 'certifie') 
+                    GROUP BY p.id
                     ORDER BY p.note_moyenne DESC, nombre_services DESC 
                     LIMIT 6");
 $topPrestataires = $stmt->fetchAll();
@@ -132,7 +133,8 @@ $topPrestataires = $stmt->fetchAll();
                     <div class="prestataire-header">
                         <div class="prestataire-photo">
                             <?php if ($prestataire['photo']): ?>
-                                <img src="<?php echo UPLOAD_URL . '/' . $prestataire['photo']; ?>" alt="<?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?>">
+                                <img src="<?php echo getPhotoUrl($prestataire['photo']); ?>" alt="<?php echo htmlspecialchars($prestataire['prenom'] . ' ' . $prestataire['nom']); ?>" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <i class="fas fa-user" style="display: none;"></i>
                             <?php else: ?>
                                 <i class="fas fa-user"></i>
                             <?php endif; ?>

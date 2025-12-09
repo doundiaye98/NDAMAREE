@@ -2,8 +2,12 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="mobile-web-app-capable" content="yes">
     <title><?php echo isset($pageTitle) ? $pageTitle . ' - ' : ''; ?>NDAAMARÉ - Services à domicile</title>
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/modern-responsive.css">
+    <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/modern-design.css">
     <link rel="stylesheet" href="<?php echo SITE_URL; ?>/assets/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +19,14 @@
         <div class="container">
             <div class="nav-content">
                 <a href="<?php echo SITE_URL; ?>/index.php" class="logo">
-                    <i class="fas fa-handshake"></i>
+                    <?php 
+                    $logo = getLogoUrl();
+                    ?>
+                    <?php if ($logo['exists']): ?>
+                        <img src="<?php echo $logo['url']; ?>" alt="NDAAMARÉ Logo" class="logo-img">
+                    <?php else: ?>
+                        <i class="fas fa-handshake"></i>
+                    <?php endif; ?>
                     <span>NDAAMARÉ</span>
                 </a>
                 

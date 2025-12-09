@@ -65,13 +65,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         try {
             $stmt->execute([$_SESSION['user_id'], $prestataire_id, $categorie_id, $titre, $description, $adresse, $ville, $quartier, $prix_estime, $commission, $prix_total]);
             
-            // Créer le paiement
             $demande_id = $db->lastInsertId();
-            $stmt = $db->prepare("INSERT INTO paiements (demande_id, client_id, prestataire_id, montant_total, commission, montant_prestataire) 
-                                 VALUES (?, ?, ?, ?, ?, ?)");
-            $stmt->execute([$demande_id, $_SESSION['user_id'], $prestataire_id, $prix_total, $commission, $prix_estime - $commission]);
             
-            $success = 'Votre demande a été créée avec succès ! Le prestataire va être notifié.';
+            // Rediriger vers la page de paiement
+            redirect(SITE_URL . '/client/paiement.php?demande=' . $demande_id);
         } catch (PDOException $e) {
             $error = 'Erreur lors de la création de la demande. Veuillez réessayer.';
         }
@@ -126,10 +123,13 @@ include '../includes/header.php';
                 <?php else: ?>
                     <div class="form-group">
                         <label>Prestataire *</label>
-                        <select name="prestataire_id_select" id="prestataire_id_select" class="form-control">
-                            <option value="">Sélectionner un prestataire</option>
+                        <select name="prestataire_id_select" id="prestataire_id_select" class="form-control" required disabled>
+                            <option value="">Sélectionner d'abord une catégorie</option>
                         </select>
-                        <small>Les prestataires seront chargés selon la catégorie sélectionnée</small>
+                        <small class="form-text" style="display: block; margin-top: 0.5rem; color: #6b7280;">
+                            <i class="fas fa-info-circle"></i> 
+                            Les prestataires seront chargés automatiquement selon la catégorie sélectionnée
+                        </small>
                     </div>
                 <?php endif; ?>
                 
@@ -174,28 +174,79 @@ include '../includes/header.php';
 
 <script>
 // Charger les prestataires selon la catégorie
-document.getElementById('categorie_id')?.addEventListener('change', function() {
-    const categorieId = this.value;
+document.addEventListener('DOMContentLoaded', function() {
+    const categorieSelect = document.getElementById('categorie_id');
     const prestataireSelect = document.getElementById('prestataire_id_select');
+    const prestataireHidden = document.getElementById('prestataire_id');
     
-    if (categorieId && prestataireSelect) {
-        fetch(`../api/get-prestataires.php?categorie=${categorieId}`)
-            .then(response => response.json())
-            .then(data => {
-                prestataireSelect.innerHTML = '<option value="">Sélectionner un prestataire</option>';
-                data.forEach(prestataire => {
-                    const option = document.createElement('option');
-                    option.value = prestataire.id;
-                    option.textContent = `${prestataire.prenom} ${prestataire.nom} - ${prestataire.prix} FCFA`;
-                    prestataireSelect.appendChild(option);
-                });
-            });
+    if (categorieSelect && prestataireSelect) {
+        categorieSelect.addEventListener('change', function() {
+            const categorieId = this.value;
+            
+            // Réinitialiser le select
+            prestataireSelect.innerHTML = '<option value="">Chargement...</option>';
+            prestataireSelect.disabled = true;
+            
+            if (categorieId) {
+                // Afficher un indicateur de chargement
+                prestataireSelect.innerHTML = '<option value="">Chargement des prestataires...</option>';
+                
+                fetch(`../api/get-prestataires.php?categorie=${categorieId}`)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Erreur réseau');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        prestataireSelect.innerHTML = '<option value="">Sélectionner un prestataire</option>';
+                        
+                        if (data.error) {
+                            console.error('Erreur API:', data.error);
+                            prestataireSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+                            return;
+                        }
+                        
+                        const prestataires = data.prestataires || data;
+                        
+                        if (prestataires.length === 0) {
+                            prestataireSelect.innerHTML = '<option value="">Aucun prestataire disponible</option>';
+                        } else {
+                            prestataires.forEach(prestataire => {
+                                const option = document.createElement('option');
+                                option.value = prestataire.id;
+                                const prix = prestataire.prix || prestataire.prix_intervention || '0';
+                                const note = prestataire.note_moyenne ? ` ⭐${prestataire.note_moyenne}` : '';
+                                option.textContent = `${prestataire.prenom} ${prestataire.nom} - ${prix} FCFA${note}`;
+                                prestataireSelect.appendChild(option);
+                            });
+                        }
+                        
+                        prestataireSelect.disabled = false;
+                    })
+                    .catch(error => {
+                        console.error('Erreur:', error);
+                        prestataireSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+                        prestataireSelect.disabled = false;
+                    });
+            } else {
+                prestataireSelect.innerHTML = '<option value="">Sélectionner d\'abord une catégorie</option>';
+                prestataireSelect.disabled = true;
+            }
+            
+            // Réinitialiser le champ hidden
+            if (prestataireHidden) {
+                prestataireHidden.value = '';
+            }
+        });
     }
-});
-
-// Mettre à jour le champ hidden quand un prestataire est sélectionné
-document.getElementById('prestataire_id_select')?.addEventListener('change', function() {
-    document.getElementById('prestataire_id').value = this.value;
+    
+    // Mettre à jour le champ hidden quand un prestataire est sélectionné
+    if (prestataireSelect && prestataireHidden) {
+        prestataireSelect.addEventListener('change', function() {
+            prestataireHidden.value = this.value;
+        });
+    }
 });
 </script>
 
