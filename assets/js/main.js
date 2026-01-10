@@ -1,3 +1,32 @@
+// Gestionnaire d'erreurs global pour ignorer les erreurs des extensions de navigateur
+window.addEventListener('error', function(event) {
+    // Ignorer les erreurs liées aux extensions de navigateur
+    if (event.message && (
+        event.message.includes('message channel closed') ||
+        event.message.includes('asynchronous response') ||
+        event.message.includes('Extension context invalidated') ||
+        event.message.includes('chrome-extension://') ||
+        event.message.includes('moz-extension://')
+    )) {
+        event.preventDefault();
+        return true;
+    }
+}, true);
+
+// Gestionnaire pour les promesses rejetées non gérées
+window.addEventListener('unhandledrejection', function(event) {
+    if (event.reason && (
+        event.reason.message && (
+            event.reason.message.includes('message channel closed') ||
+            event.reason.message.includes('asynchronous response') ||
+            event.reason.message.includes('Extension context invalidated')
+        )
+    )) {
+        event.preventDefault();
+        return true;
+    }
+});
+
 // Navigation mobile toggle et effets modernes
 document.addEventListener('DOMContentLoaded', function() {
     // Navbar scroll effect

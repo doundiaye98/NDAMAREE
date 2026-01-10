@@ -1,0 +1,10 @@
+# Redirections Netlify pour NDAAMARÉ
+# NOTE: Ces redirections fonctionnent uniquement avec un serveur qui supporte PHP
+# Pour Netlify, vous devez utiliser un service PHP externe
+
+# Redirection de l'admin vers le dashboard
+/admin /admin/dashboard.php 200
+
+# Page 404 personnalisée
+/* /404.php 404
+

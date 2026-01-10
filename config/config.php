@@ -5,7 +5,34 @@
 
 // Configuration de base
 define('SITE_NAME', 'NDAAMARÉ');
-define('SITE_URL', 'http://localhost/NDAMAREE');
+
+// URL du site (détection automatique pour production, manuel pour développement)
+if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] !== 'localhost') {
+    // Production : détection automatique
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || 
+                 (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')) 
+                 ? 'https://' : 'http://';
+    $host = $_SERVER['HTTP_HOST'];
+    
+    // Déterminer le chemin de base
+    $scriptDir = dirname($_SERVER['SCRIPT_NAME']);
+    $basePath = '';
+    
+    // Si on est dans un sous-dossier (admin, client, prestataire), remonter d'un niveau
+    if (strpos($scriptDir, '/admin') !== false || 
+        strpos($scriptDir, '/client') !== false || 
+        strpos($scriptDir, '/prestataire') !== false) {
+        $basePath = dirname($scriptDir);
+    } elseif ($scriptDir !== '/' && $scriptDir !== '\\' && $scriptDir !== '.') {
+        $basePath = $scriptDir;
+    }
+    
+    define('SITE_URL', rtrim($protocol . $host . $basePath, '/'));
+} else {
+    // Développement local : URL fixe
+    define('SITE_URL', 'http://localhost/NDAMAREE');
+}
+
 define('SITE_EMAIL', 'contact@ndaamaree.sn');
 
 // Configuration des réseaux sociaux

@@ -130,6 +130,52 @@ L'application est entièrement responsive et fonctionne sur :
 4. Changez les mots de passe par défaut
 5. Configurez un certificat SSL pour la production
 
+## 🌐 Déploiement
+
+### ⚠️ Important : Netlify ne supporte pas PHP
+
+Netlify est une plateforme pour sites statiques (HTML, CSS, JS). **Il ne peut pas exécuter PHP directement**.
+
+### Options de déploiement pour PHP :
+
+#### 1. **Heroku** (Recommandé pour débuter)
+- Utilise le buildpack PHP
+- Configuration simple
+- Plan gratuit disponible
+- [Guide de déploiement Heroku](https://devcenter.heroku.com/articles/getting-started-with-php)
+
+#### 2. **Railway**
+- Support PHP natif
+- Interface moderne
+- Configuration simple
+- [Site Railway](https://railway.app/)
+
+#### 3. **VPS/Cloud (AWS, DigitalOcean, OVH, etc.)**
+- Contrôle total
+- Apache/Nginx + PHP + MySQL
+- Plus de configuration mais plus de contrôle
+
+#### 4. **Serveur partagé PHP**
+- Hébergement PHP classique
+- cPanel, Plesk, etc.
+- Facile à configurer
+
+### Configuration pour Netlify (Frontend uniquement)
+
+Si vous souhaitez utiliser Netlify uniquement pour le frontend statique :
+- Les fichiers `netlify.toml` et `_redirects` sont fournis
+- Vous devrez déployer le backend PHP sur un autre service
+- Utiliser des API calls vers votre backend PHP
+
+### Variables d'environnement
+
+Pour la production, configurez ces variables :
+- `DB_HOST`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASS`
+- `SITE_URL`
+
 ## 🚧 Fonctionnalités à venir
 
 - [ ] Application mobile native
